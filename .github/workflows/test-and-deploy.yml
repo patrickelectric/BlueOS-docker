@@ -128,6 +128,7 @@ jobs:
             --cache-from 'type=registry,ref=${CACHE_IMAGE}' \
             --cache-to 'type=local,dest=/tmp/.buildx-cache' \
             ${TAGS} \
+            --build-context repository=. \
             --file ${{ matrix.docker }}/Dockerfile ./${{ matrix.docker }}" >> $GITHUB_OUTPUT
 
       - name: Set up QEMU
