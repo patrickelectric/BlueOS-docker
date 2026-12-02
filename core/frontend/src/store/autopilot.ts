@@ -110,6 +110,9 @@ class AutopilotStore extends VuexModule {
     if (models[`/public/${release_path}`]) {
       return `/assets/vehicles/models/${vehicle_folder()}/${this.frame_name}.glb`
     }
+    if (this.frame_name === 'VECTORED_6DOF_90') {
+      return `/assets/vehicles/models/${vehicle_folder()}/VECTORED_6DOF.glb`
+    }
     return ''
   }
 
