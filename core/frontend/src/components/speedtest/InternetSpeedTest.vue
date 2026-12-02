@@ -194,12 +194,21 @@ export default Vue.extend({
     async start(): Promise<void> {
       this.result = undefined
       this.started = true
-      this.message = 'Starting.. Looking for best server..'
-      this.result = await pardal.checkInternetBestServer() ?? this.result
-      this.message = 'Checking download speed..'
-      this.result = await pardal.checkInternetDownloadSpeed() ?? this.result
-      this.message = 'Checking upload speed..'
-      this.result = await pardal.checkInternetUploadSpeed() ?? this.result
+      const steps: [string, () => Promise<SpeedTestResult | void>][] = [
+        ['Starting.. Looking for best server..', pardal.checkInternetBestServer],
+        ['Checking download speed..', pardal.checkInternetDownloadSpeed],
+        ['Checking upload speed..', pardal.checkInternetUploadSpeed],
+      ]
+      for (const [message, step] of steps) {
+        this.message = message
+        const result = await step()
+        if (!result) {
+          this.message = `${message} Failed!`
+          this.started = false
+          return
+        }
+        this.result = result
+      }
       this.message = 'Done!'
       this.started = false
     },
