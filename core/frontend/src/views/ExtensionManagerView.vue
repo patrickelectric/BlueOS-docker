@@ -1087,7 +1087,7 @@ export default Vue.extend({
       temp[extension.identifier].loading = loading
       this.installed_extensions = temp
     },
-    getTracker(): PullTracker {
+    getTracker(error_callback?: (error: string) => void): PullTracker {
       return new PullTracker(
         () => {
           setTimeout(() => {
@@ -1099,6 +1099,7 @@ export default Vue.extend({
           this.alerter_error = String(error)
           notifier.pushBackError('EXTENSIONS_INSTALL_FAIL', error)
           this.show_pull_output = false
+          error_callback?.(error)
         },
       )
     },
@@ -1152,7 +1153,10 @@ export default Vue.extend({
       }
 
       this.show_pull_output = true
-      const tracker = this.getTracker()
+      let pull_error = ''
+      const tracker = this.getTracker((error) => {
+        pull_error = error
+      })
       this.setInstallFromFilePhase('installing')
       this.install_from_file_install_progress = 0
       this.install_from_file_status_text = 'Starting installation...'
@@ -1163,6 +1167,10 @@ export default Vue.extend({
           this.upload_temp_tag,
           (progressEvent) => this.handleDownloadProgress(progressEvent.event, tracker),
         )
+        if (pull_error) {
+          this.applyInstallFromFileError(pull_error)
+          return
+        }
         this.setInstallFromFilePhase('success')
         this.install_from_file_status_text = 'Extension installed successfully'
         this.stopUploadKeepAlive()
