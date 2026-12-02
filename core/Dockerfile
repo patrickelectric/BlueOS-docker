@@ -112,6 +112,9 @@ COPY services /home/pi/services
 COPY configuration/tmux.conf /etc/tmux.conf
 COPY configuration/motd /etc/motd
 
+# The license lives at the repository root, outside of this build context
+COPY --from=repository LICENSE*.md /usr/share/licenses/blueos/
+
 # Copy configuration files
 COPY start-blueos-core /usr/bin/start-blueos-core
 COPY run-service.sh /usr/bin/run-service
