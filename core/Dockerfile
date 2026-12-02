@@ -64,6 +64,11 @@ WORKDIR /home/pi
 # changes have to be relocked and committed instead of silently resolved at build time
 RUN uv venv && uv sync --locked
 
+# These wheels ship without their license text
+ADD https://raw.githubusercontent.com/pyserial/pyserial/v3.5/LICENSE.txt /home/pi/.venv/share/licenses/pyserial/
+ADD https://raw.githubusercontent.com/kplindegaard/smbus2/0.3.0/LICENSE /home/pi/.venv/share/licenses/smbus2/
+ADD https://raw.githubusercontent.com/python/typeshed/9f869723509ac027bae6b6f567b921d6a229e8ec/LICENSE /home/pi/.venv/share/licenses/types-tabulate/
+
 # Post install scripts
 ENV VIRTUAL_ENV=/home/pi/.venv
 RUN /home/pi/tools/install-python-libs.sh
