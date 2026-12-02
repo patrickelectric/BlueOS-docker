@@ -64,6 +64,9 @@ WORKDIR /home/pi
 # changes have to be relocked and committed instead of silently resolved at build time
 RUN uv venv && uv sync --locked
 
+# The chardet wheel ships without its license text
+ADD https://raw.githubusercontent.com/chardet/chardet/3.0.4/LICENSE /home/pi/.venv/share/licenses/chardet/
+
 # Post install scripts
 ENV VIRTUAL_ENV=/home/pi/.venv
 RUN /home/pi/tools/install-python-libs.sh
