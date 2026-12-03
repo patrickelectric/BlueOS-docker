@@ -105,7 +105,7 @@ class Calibrator {
    * @param {number} timeout in seconds
    */
   public async* calibrate(type: PreflightCalibration, timeout = 6): AsyncGenerator<MavResult | string> {
-    const startTime = Date.now()
+    const startTime = performance.now()
     Calibrator.start(type)
 
     while (true) {
@@ -137,7 +137,7 @@ class Calibrator {
       }
 
       // Check for timeout
-      if (Date.now() - startTime > timeout * 1000) {
+      if (performance.now() - startTime > timeout * 1000) {
         yield `Calibration timed out after ${timeout} seconds.`
         return
       }
