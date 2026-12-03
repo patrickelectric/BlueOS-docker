@@ -156,10 +156,10 @@ export default {
   },
   methods: {
     async waitFor(func: () => boolean, raise = false): Promise<void> {
-      const start = new Date()
+      const start = performance.now()
       while (!func()) {
         await sleep(0.5)
-        if (new Date().getTime() - start.getTime() > 5000) {
+        if (performance.now() - start > 5000) {
           const message = 'Timed out waiting'
           if (raise) {
             throw new Error(message)
