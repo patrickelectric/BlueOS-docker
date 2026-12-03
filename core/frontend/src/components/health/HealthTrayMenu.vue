@@ -118,7 +118,7 @@ export default Vue.extend({
   data() {
     return {
       time_limit_heartbeat: 3000,
-      last_heartbeat_date: new Date(),
+      last_heartbeat_time: performance.now(),
       heartbeat_listener: undefined as Listener | undefined,
     }
   },
@@ -181,7 +181,7 @@ export default Vue.extend({
       autopilot_data.setSystemId(message?.header.system_id)
       autopilot_data.setAutopilotType(message?.message.autopilot.type)
       autopilot_data.setVehicleArmed(Boolean(message?.message.base_mode.bits & MavModeFlag.MAV_MODE_FLAG_SAFETY_ARMED))
-      this.last_heartbeat_date = new Date()
+      this.last_heartbeat_time = performance.now()
     }).setFrequency(0))
   },
   beforeDestroy() {
@@ -190,7 +190,7 @@ export default Vue.extend({
   },
   methods: {
     heartbeat_age(): number {
-      return new Date().valueOf() - this.last_heartbeat_date.getTime()
+      return performance.now() - this.last_heartbeat_time
     },
     is_vehicle(type: string) {
       return [
