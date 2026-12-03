@@ -93,7 +93,6 @@
 </template>
 
 <script lang="ts">
-import { differenceInMilliseconds } from 'date-fns'
 import Vue from 'vue'
 
 import Graph, { Data as GraphData } from '@/components/speedtest/Graph.vue'
@@ -204,10 +203,10 @@ export default Vue.extend({
         data: this.upload_buffer,
         onUploadProgress: (progress_event) => {
           if (start_time === undefined) {
-            start_time = new Date().getTime()
+            start_time = performance.now()
             return
           }
-          const seconds = differenceInMilliseconds(new Date().getTime(), start_time) * 1e-3
+          const seconds = (performance.now() - start_time) * 1e-3
           const speed_Mb = 8 * (progress_event.loaded / seconds / 2 ** 20)
           const alpha_factor = 0.7
           this.upload_speed = (this.upload_speed ?? 0) * (1 - alpha_factor) + alpha_factor * speed_Mb
@@ -246,10 +245,10 @@ export default Vue.extend({
         },
         onDownloadProgress: (progress_event) => {
           if (start_time === undefined) {
-            start_time = new Date().getTime()
+            start_time = performance.now()
             return
           }
-          const seconds = differenceInMilliseconds(new Date().getTime(), start_time) * 1e-3
+          const seconds = (performance.now() - start_time) * 1e-3
           const speed_Mb = 8 * (progress_event.loaded / seconds / 2 ** 20)
           const alpha_factor = 0.7
           this.download_speed = (this.download_speed ?? 0) * (1 - alpha_factor) + alpha_factor * speed_Mb
