@@ -198,7 +198,7 @@ class VideoStore extends VuexModule {
       }
       thumbnailState.busy.add(source)
 
-      const requestStart = Date.now()
+      const requestStart = performance.now()
       const request = back_axios({
         method: 'get',
         url: `${this.API_URL}/thumbnail?source=${source}&quality=${quality}&target_height=${target_height}`,
@@ -207,7 +207,7 @@ class VideoStore extends VuexModule {
       })
         .then((response) => {
           if (response.status === 200) {
-            const roundtripMs = Date.now() - requestStart
+            const roundtripMs = performance.now() - requestStart
             const old_thumbnail_source = this.thumbnails.get(source)?.source
             if (old_thumbnail_source !== undefined) {
               URL.revokeObjectURL(old_thumbnail_source)
@@ -219,7 +219,7 @@ class VideoStore extends VuexModule {
           }
         })
         .catch((error) => {
-          const roundtripMs = Date.now() - requestStart
+          const roundtripMs = performance.now() - requestStart
           if (error?.response?.status === StatusCodes.SERVICE_UNAVAILABLE) {
             const existing = this.thumbnails.get(source)
             if (existing?.source) {
