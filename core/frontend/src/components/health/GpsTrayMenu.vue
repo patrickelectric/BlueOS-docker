@@ -107,8 +107,8 @@ const CLOCK_RESOLUTION_MS = 1000
 
 interface GpsFix {
   instance: number
-  first_seen: Date
-  last_seen: Date
+  first_seen: number
+  last_seen: number
 }
 
 // GLOBAL_POSITION_INT is vehicle wide, GPS instances share their fix to warn only once
@@ -116,21 +116,21 @@ const shared = Vue.observable({
   fixes: {} as Record<number, GpsFix>,
 })
 
-function update_shared_fix(instance: number, has_fix: boolean, date: Date, max_age_ms: number): void {
+function update_shared_fix(instance: number, has_fix: boolean, time: number, max_age_ms: number): void {
   const fix = shared.fixes[instance]
-  const age = fix ? date.getTime() - fix.last_seen.getTime() : Infinity
+  const age = fix ? time - fix.last_seen : Infinity
   if (!has_fix) {
     Vue.delete(shared.fixes, instance)
   } else if (age > max_age_ms) {
-    Vue.set(shared.fixes, instance, { instance, first_seen: date, last_seen: date })
+    Vue.set(shared.fixes, instance, { instance, first_seen: time, last_seen: time })
   } else if (age >= CLOCK_RESOLUTION_MS) {
     // Avoids re-rendering both trays on every frame, in place is fine since Vue.set made the fix reactive
-    fix.last_seen = date
+    fix.last_seen = time
   }
 }
 
-function fixes_seen_within(now: Date, max_age_ms: number): GpsFix[] {
-  return Object.values(shared.fixes).filter((fix) => now.getTime() - fix.last_seen.getTime() <= max_age_ms)
+function fixes_seen_within(now: number, max_age_ms: number): GpsFix[] {
+  return Object.values(shared.fixes).filter((fix) => now - fix.last_seen <= max_age_ms)
 }
 
 export default Vue.extend({
@@ -145,11 +145,11 @@ export default Vue.extend({
     return {
       mouse_hover: false,
       time_limit_message: 20000,
-      mount_date: new Date(),
-      now: new Date(),
+      mount_time: performance.now(),
+      now: performance.now(),
       clock_task: new OneMoreTime({ delay: CLOCK_RESOLUTION_MS, disposeWith: this }),
-      last_message_date: undefined as undefined | Date,
-      last_position_date: undefined as undefined | Date,
+      last_message_time: undefined as undefined | number,
+      last_position_time: undefined as undefined | number,
       gps_detected: false,
       global_position_int: undefined as undefined | GlobalPositionInt,
       gps_raw_int: undefined as undefined | GpsRawInt,
@@ -247,11 +247,11 @@ export default Vue.extend({
       return values
     },
     gps_connected(): boolean {
-      if (this.last_message_date === undefined) {
+      if (this.last_message_time === undefined) {
         return false
       }
 
-      if (this.last_message_date.getTime() + this.time_limit_message < this.now.getTime()) {
+      if (this.last_message_time + this.time_limit_message < this.now) {
         return false
       }
 
@@ -319,13 +319,13 @@ export default Vue.extend({
         return false
       }
       // EKF needs some time after the fix to converge and set its origin
-      const first_fix = Math.min(...fixes.map((fix) => fix.first_seen.getTime()))
-      if (now.getTime() - first_fix < POSITION_GRACE_PERIOD_MS) {
+      const first_fix = Math.min(...fixes.map((fix) => fix.first_seen))
+      if (now - first_fix < POSITION_GRACE_PERIOD_MS) {
         return false
       }
       // Before the first GLOBAL_POSITION_INT, a slow stream gets the same time as an established one
-      const last_position_date = this.last_position_date ?? this.mount_date
-      if (now.getTime() - last_position_date.getTime() > this.time_limit_message) {
+      const last_position_time = this.last_position_time ?? this.mount_time
+      if (now - last_position_time > this.time_limit_message) {
         return true
       }
       if (this.global_position_int === undefined) {
@@ -365,7 +365,7 @@ export default Vue.extend({
   mounted() {
     // Message timeouts need a reactive clock to expire when telemetry stops
     this.clock_task.setAction(() => {
-      this.now = new Date()
+      this.now = performance.now()
     })
     // markRaw: Listener → Endpoint.latestData must not be deep-observed per GPS frame.
     this.listeners.push(
@@ -374,8 +374,8 @@ export default Vue.extend({
           return
         }
 
-        this.last_message_date = new Date()
-        this.last_position_date = this.last_message_date
+        this.last_message_time = performance.now()
+        this.last_position_time = this.last_message_time
         this.global_position_int = message?.message as GlobalPositionInt
       }).setFrequency(0)),
     )
@@ -387,10 +387,10 @@ export default Vue.extend({
           return
         }
 
-        this.last_message_date = new Date()
+        this.last_message_time = performance.now()
         this.gps_raw_int = message?.message as GpsRawInt | Gps2Raw
         this.gps_detected = this.gps_raw_int?.fix_type?.type !== GpsFixType.GPS_FIX_TYPE_NO_GPS
-        update_shared_fix(this.instance, this.has_fix, this.last_message_date, this.time_limit_message)
+        update_shared_fix(this.instance, this.has_fix, this.last_message_time, this.time_limit_message)
       }).setFrequency(0)),
     )
   },
