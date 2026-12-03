@@ -140,7 +140,7 @@ export default Vue.extend({
     return {
       time_limit_heartbeat: 3000,
       menu_open: false,
-      heartbeat_now: Date.now(),
+      heartbeat_now: performance.now(),
       heartbeat_timer: undefined as ReturnType<typeof setInterval> | undefined,
       heartbeat_listener: undefined as Listener | undefined,
     }
@@ -204,7 +204,7 @@ export default Vue.extend({
   mounted() {
     system_information.subscribeSystemInformation(FETCH_TYPES)
     this.heartbeat_timer = setInterval(() => {
-      this.heartbeat_now = Date.now()
+      this.heartbeat_now = performance.now()
     }, 1000)
     // markRaw: Listener → Endpoint.latestData must not be deep-observed per HEARTBEAT.
     this.heartbeat_listener = markRaw(mavlink2rest.startListening('HEARTBEAT').setCallback((message) => {
@@ -223,8 +223,8 @@ export default Vue.extend({
       if (autopilot_data.verhicle_armed !== armed) {
         autopilot_data.setVehicleArmed(armed)
       }
-      this.heartbeat_now = Date.now()
-      autopilot_data.setLastHeartbeatDate(new Date())
+      this.heartbeat_now = performance.now()
+      autopilot_data.setLastHeartbeatTime(this.heartbeat_now)
     }).setFrequency(0))
   },
   beforeDestroy() {
@@ -235,9 +235,9 @@ export default Vue.extend({
     this.heartbeat_listener?.discard()
   },
   methods: {
-    // Method (not computed): age must follow wall clock, not a cached Date.now() snapshot.
+    // Method (not computed): age must follow the clock, not a cached performance.now() snapshot.
     heartbeat_age(): number {
-      return this.heartbeat_now - autopilot_data.last_heartbeat_date.getTime()
+      return this.heartbeat_now - autopilot_data.last_heartbeat_time
     },
     heartbeat_color(): string {
       const selected_color = this.all_sensors_calibrated

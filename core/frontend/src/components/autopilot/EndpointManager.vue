@@ -207,7 +207,7 @@ export default Vue.extend({
     },
   },
   watch: {
-    'autopilot_data.last_heartbeat_date': function onHeartbeatDateChange() {
+    'autopilot_data.last_heartbeat_time': function onHeartbeatTimeChange() {
       if (this.heartbeat_timeout) {
         clearTimeout(this.heartbeat_timeout)
       }
@@ -304,7 +304,7 @@ export default Vue.extend({
         })
     },
     heartbeat_age(): number {
-      return new Date().valueOf() - autopilot_data.last_heartbeat_date.getTime()
+      return performance.now() - autopilot_data.last_heartbeat_time
     },
   },
 })

@@ -56,7 +56,7 @@ class AutopilotStore extends VuexModule {
 
   verhicle_armed = false
 
-  last_heartbeat_date: Date = new Date()
+  last_heartbeat_time = performance.now()
 
   get parameter() {
     return (name: string): Parameter | undefined => this.parameters_by_name[name]
@@ -178,8 +178,8 @@ class AutopilotStore extends VuexModule {
   }
 
   @Mutation
-  setLastHeartbeatDate(date: Date): void {
-    this.last_heartbeat_date = date
+  setLastHeartbeatTime(time: number): void {
+    this.last_heartbeat_time = time
   }
 }
 
