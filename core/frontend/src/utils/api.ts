@@ -23,14 +23,14 @@ let last_online_at = 0
 function applyStatusResult(backend_offline: boolean): void {
   frontend.setBackendOffline(backend_offline)
   if (!backend_offline) {
-    last_online_at = Date.now()
+    last_online_at = performance.now()
   }
 }
 
 const axios_backend_instance: AxiosInstance = axios.create()
 axios_backend_instance.interceptors.request.use(async (config) => {
   const is_recently_online = last_online_at > 0 && !frontend.backend_offline
-  if (is_recently_online && (Date.now() - last_online_at) < STATUS_TTL_MS) {
+  if (is_recently_online && (performance.now() - last_online_at) < STATUS_TTL_MS) {
     return config
   }
 
