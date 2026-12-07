@@ -100,3 +100,13 @@ def test_colors_markup_argument_is_escaped_on_a_colored_sink() -> None:
     text = sink.getvalue()
     check(re.sub(r"\x1b\[[0-9;]*m", "", text))
     assert "typed\\x1b[2J\n    2026" in text
+
+
+def test_syntax_error_source_line_is_escaped(log_file: Path) -> None:
+    try:
+        compile(f"x = \x1b[2J{FORGED}", "<lan>", "exec")
+    except SyntaxError:
+        logger.exception("failed")
+    text = read(log_file)
+    check(text)
+    assert "SyntaxError" in text and "x = \\x1b[2J2026-01-01T00:00:00.000Z" in text
