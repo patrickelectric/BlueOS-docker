@@ -121,3 +121,21 @@ def test_exception_group_members_are_escaped(log_file: Path, char: str) -> None:
     text = read(log_file)
     check(text)
     assert "ValueError: first" in text and "KeyError: " in text and "second" in text
+
+
+def test_long_and_cyclic_exception_chains_are_logged(log_file: Path) -> None:
+    error: BaseException = ValueError("link 0")
+    for number in range(1, 1500):
+        newer = ValueError(f"link {number}")
+        newer.__context__ = error
+        error = newer
+    first, second = KeyError("cycle a"), KeyError("cycle b")
+    first.__context__, second.__context__ = second, first
+    for raised in (error, first):
+        try:
+            raise raised
+        except BaseException:  # pylint: disable=broad-except
+            logger.exception("failed")
+    text = read(log_file)
+    assert "ValueError: link 0\n" in text and "ValueError: link 1499\n" in text
+    assert "KeyError: 'cycle a'" in text and "KeyError: 'cycle b'" in text
