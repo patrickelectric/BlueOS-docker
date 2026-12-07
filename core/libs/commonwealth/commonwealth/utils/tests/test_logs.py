@@ -87,3 +87,16 @@ def test_colored_sink_only_has_loguru_colors(char: str) -> None:
     logger.remove()
     logger.configure(patcher=lambda _record: None)
     check(re.sub(r"\x1b\[[0-9;]*m", "", sink.getvalue()))
+
+
+def test_colors_markup_argument_is_escaped_on_a_colored_sink() -> None:
+    sink = io.StringIO()
+    logger.remove()
+    logger.configure(patcher=logs.escape_record)
+    logger.add(sink, format=logs.ISO8601_LOG_FORMAT, colorize=True)
+    logger.opt(colors=True).info("<red>{}</red>", "typed\x1b[2J\n" + FORGED)
+    logger.remove()
+    logger.configure(patcher=lambda _record: None)
+    text = sink.getvalue()
+    check(re.sub(r"\x1b\[[0-9;]*m", "", text))
+    assert "typed\\x1b[2J\n    2026" in text
