@@ -110,3 +110,14 @@ def test_syntax_error_source_line_is_escaped(log_file: Path) -> None:
     text = read(log_file)
     check(text)
     assert "SyntaxError" in text and "x = \\x1b[2J2026-01-01T00:00:00.000Z" in text
+
+
+@pytest.mark.parametrize("char", BAD)
+def test_exception_group_members_are_escaped(log_file: Path, char: str) -> None:
+    try:
+        raise ExceptionGroup("group", [ValueError(f"first{char}{FORGED}"), KeyError(f"second{char}{FORGED}")])
+    except ExceptionGroup:
+        logger.exception("failed")
+    text = read(log_file)
+    check(text)
+    assert "ValueError: first" in text and "KeyError: " in text and "second" in text
