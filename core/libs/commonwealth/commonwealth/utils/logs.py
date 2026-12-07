@@ -1,12 +1,16 @@
 import logging
 import sys
+import traceback
 from datetime import datetime, timezone
 from logging import LogRecord
 from pathlib import Path
 from types import FrameType
-from typing import Any, Optional, TextIO, Union
+from typing import TYPE_CHECKING, Any, Optional, TextIO, Union
 
 from loguru import logger
+
+if TYPE_CHECKING:
+    from loguru import Record
 
 # ISO 8601 UTC (e.g. 2026-08-11T19:15:00.123Z), with loguru's default colors.
 # Tags are stripped automatically when the sink is not a terminal.
@@ -14,6 +18,23 @@ ISO8601_LOG_FORMAT = (
     "<green>{time:YYYY-MM-DDTHH:mm:ss.SSS!UTC}Z</green> | <level>{level:<8}</level> | "
     "<cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
 )
+
+# Control characters, DEL, C1, line and paragraph separators, bidirectional overrides and the backslash, so a typed
+# `\x1b` and an escaped ESC differ. LF stays, but the next line is indented, so it can not look like a new record.
+ESCAPES = {code: f"\\x{code:02x}" for code in [*range(0x00, 0x09), *range(0x0B, 0x20), *range(0x7F, 0xA0)]}
+ESCAPES.update({code: f"\\u{code:04x}" for code in [0x2028, 0x2029, *range(0x202A, 0x202F), *range(0x2066, 0x206A)]})
+ESCAPES.update({ord("\\"): "\\\\", ord("\n"): "\n    "})
+
+
+def escape_record(record: "Record") -> None:
+    """Move the traceback into the message and escape it, so every sink writes the same safe text."""
+    message = record["message"]
+    exception = record["exception"]
+    if exception is not None:
+        lines = traceback.format_exception(exception.type, exception.value, exception.traceback)
+        message = "\n".join([message, "".join(lines).rstrip("\n")])
+        record["exception"] = None
+    record["message"] = message.translate(ESCAPES)
 
 
 class LogRotator:
@@ -71,6 +92,7 @@ def get_new_log_path(service_name: str) -> Path:
 def init_logger(service_name: str) -> None:
     try:
         logger.remove()
+        logger.configure(patcher=escape_record)
         logger.add(sys.stderr, format=ISO8601_LOG_FORMAT, enqueue=True)
         logger.add(get_new_log_path(service_name), rotation="10 MB", format=ISO8601_LOG_FORMAT)
     except Exception as e:
