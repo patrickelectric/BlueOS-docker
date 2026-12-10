@@ -55,7 +55,10 @@ export class LocationSearch {
   async search(query: string, limit = 5): Promise<Result[]> {
     const scores = new Float32Array(this.entries.length)
     const lexical = this.lexical.search(expandSynonyms(query), {
-      fuzzy: 0.2, prefix: true, boost: { en: 2, pt: 2 },
+      // Short words are acronyms or particles: "SD" must not turn into "SDP" or "ID" into "IDE"
+      fuzzy: (term) => term.length >= 4 && 0.2,
+      prefix: (term) => term.length >= 3,
+      boost: { en: 2, pt: 2 },
     })
     const lexical_max = lexical[0]?.score ?? 1
     for (const result of lexical) {
