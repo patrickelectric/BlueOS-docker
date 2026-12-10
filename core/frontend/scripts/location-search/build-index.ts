@@ -158,7 +158,7 @@ export function parseVue(file: string): Parsed {
     if (child_file) children.push({ file: child_file, tabs: node_tabs })
 
     for (const [name, value] of Object.entries(attrs)) {
-      if (name.startsWith(':') || name.startsWith('v-bind:')) {
+      if (name.startsWith(':') || name.startsWith('v-bind:') || ['v-tooltip', 'v-html', 'v-text'].includes(name)) {
         found.push(...findStrings(value).map((string) => ({ ...string, tabs: node_tabs, anchor: node_anchor })))
       }
     }
