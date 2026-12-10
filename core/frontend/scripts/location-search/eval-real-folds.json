@@ -1,0 +1,627 @@
+{
+ "seed": 1392,
+ "method": "stratified by area, 2 folds; rows sharing a topic cluster (frequency_basis cluster in questions.csv, i.e. the same underlying question) always share a fold; clusters assigned largest first to the fold with fewer rows in that area",
+ "counts": {
+  "A": 70,
+  "B": 71
+ },
+ "per_area": {
+  "Autopilot firmware": {
+   "A": 7,
+   "B": 6
+  },
+  "BlueOS updates & versions": {
+   "A": 4,
+   "B": 6
+  },
+  "Development, terminal & scripting": {
+   "A": 3,
+   "B": 2
+  },
+  "Extensions": {
+   "A": 3,
+   "B": 3
+  },
+  "Hardware boards": {
+   "A": 3,
+   "B": 1
+  },
+  "Installation & SD card": {
+   "A": 2,
+   "B": 3
+  },
+  "Lights, servos, gripper, relays": {
+   "A": 7,
+   "B": 9
+  },
+  "Logs, disk & system": {
+   "A": 3,
+   "B": 2
+  },
+  "MAVLink, endpoints, QGC/Cockpit connection": {
+   "A": 7,
+   "B": 7
+  },
+  "Networking": {
+   "A": 5,
+   "B": 5
+  },
+  "Sensors": {
+   "A": 7,
+   "B": 9
+  },
+  "Vehicle setup": {
+   "A": 9,
+   "B": 9
+  },
+  "Video": {
+   "A": 10,
+   "B": 9
+  }
+ },
+ "A": [
+  "FathomX tether consistently achieving below 30Mbits/s with all video streams disabled entirely",
+  "Fathom-X Tether Interface - Link Slow",
+  "Change IP to different address",
+  "BlueOS not connecting to Internet through phone hotspot",
+  "Heartbeat lost infrequently ~ every 10 minutes randomly",
+  "Cannot get video",
+  "Waiting For Video Connection",
+  "The Video Stream issue \"It looks like there's no video stream accessible from your device's detected IP address (192.168.2.1),\"",
+  "How to toggle cameras in BlueOS?",
+  "Using two cameras simultaneously on Raspberry Pi (Blue Robotics Low-Light + USB camera)",
+  "Raspberry Pi 4, two HD Cameras connected to it, only one showing up",
+  "Enable Legacy Camera",
+  "Unable to change stream rate",
+  "BlueOS Mavlink-Camera-Manager CPU Overload",
+  "Custom Thruster setup",
+  "Custom frames for ROV",
+  "Bluerov2 heavy issue with yaw 270 navigator mounting",
+  "Unable to calibrate compass",
+  "Compass \"drift\" and roll alignment",
+  "Compass Type and Compass Learn Issue",
+  "Unable to Load Parameters for Heavy Retrofit",
+  "Motors not appearing in motor test page",
+  "Level horizon issue.& Qground control disconnecting",
+  "Lights on BlueRov2 not coming on",
+  "Lumen lights not working on Navigator",
+  "Turning Lumen lights on / off on a BlueBoat",
+  "Light setup Bluerov2, struggling",
+  "Relay on navigator and blueboat",
+  "Relay Control with BlueOS",
+  "Relays on Navigator",
+  "Connecting BlueROV to Micron mk3 Sonar",
+  "Bar30 detect by BlueOS but does not appear data",
+  "Pressure Sensor BAR30 \"Depth Sensor Not Connected\" (Navigator+RaspiberryPi4)",
+  "Bar30 fail– depth 0 in QGC and -2900 hPa value in autopilot sensors",
+  "GPS issues with BlueBoat?",
+  "GPS Not Working with Navigator FC – No Fix, 0 Satellites",
+  "Forwarding locally connected GPS",
+  "BlueOS firmware upload does not complete",
+  "Firmware validation error for board",
+  "Process to load custom Ardupilot build into Blue OS on Navigator Setup",
+  "Firmware Update: USB doesn't work",
+  "BlueOS SITL board",
+  "Running SITL with Boat Firmware",
+  "BlueOS feedback - Build firmware with waf for the navigator flight controller",
+  "BlueOS starting in factory version",
+  "BlueOS always reverts to factory on manual install",
+  "BLUEOS, Same version on both the stable and beta versions",
+  "bug: Version displayed isn't the current running version",
+  "I'm new and don't know almost anything",
+  "Link to test BlueOS, in off-line mode, i.e. without linking to an ROV",
+  "Overheating issue BlueOS",
+  "bug: High CPU Temperature observed on Heavy-config BlueROV2 with BlueOS installed on Navigator Flight Controller",
+  "No Pi Firmware Or Bootloader Version Displayed in System Info",
+  "Storing local versions of extensions",
+  "Extension Development: \"This extension is enabled but the container is not running\"",
+  "This extension is enabled but the container is not running",
+  "How can i connect blueOs to qground control",
+  "BlueOS does not connect to QGC",
+  "Qground Control does not detect BLUEROV",
+  "BlueOS equivalent of Companion \"Routing\"",
+  "BlueOS Bridges not Persisting",
+  "Using REST to Send Mavlink Messages on BlueROV2",
+  "Controlling PWM outputs with Python/Mavlink2Rest",
+  "Unable to View or Save Log Files in Log Browser",
+  "bug: empty files in files/ardupilot_logs/logs",
+  ".bin logs: GPS raw data and EKF3 outputs",
+  "bug: CPU full of lsof",
+  "Communicating between Pi + Navigator and Arduino UART",
+  "Can not open terminal",
+  "bug: [Terminal] : User can't use terminal anymore if execute \"exit\""
+ ],
+ "B": [
+  "Fresh BlueOS Flash Not Launching hotspot on RaspberryPi4B",
+  "Using multiple BlueROVs at once -- manual IP addressing",
+  "Multiple ROVs on the Same Network",
+  "Can not test the upload speed",
+  "Strange network test results",
+  "USB Camera Setup - Observable in BlueOS but not in Cockpit",
+  "Video stream not detected in Cockpit",
+  "Video Feed Not Displaying in Cockpit",
+  "BlueOS doesn't recognize my 4K Camera",
+  "DWE camera not found",
+  "BlueOS camera manager RTSP feed from IP camera",
+  "RTSP in VLC but not showing in Cockpit",
+  "bug: Video Streams's Redirect source not working in 1.5.0-beta8?",
+  "Enviar video a una direccion web para vision artificial",
+  "Blueboat PreArm check failed. Check Mag field and other minor issues",
+  "Incorrect voltage reading in either BlueOS or Cockpit?",
+  "Power Sense Module Wrong Current value",
+  "Selecting Correct Variable for Voltage Sensing on Two Batteries",
+  "Thruster spins when armed",
+  "T200 acting out when arming",
+  "core: MAVLink SYSID should match vehicle",
+  "PSM Power Sense Module voltage alarm?",
+  "Creating a low voltage alert",
+  "Servo can't be control with navigator on BlueOS with Cockpit",
+  "How to control servos with the navigator board",
+  "Adding another PWM/Servo output to a Blue Boat",
+  "PWM not working BlueOS Arduplane firmware",
+  "Camera will not tilt since 'upgrading' to BlueOS",
+  "Camera Servo moves randomly",
+  "Problems with Tilt servo",
+  "BlueROV2 Heavy - Gripper not working - no PWM output for Gripper",
+  "Gripper problems",
+  "BlueOS won't detect Ping1D",
+  "Blue OS Ping 360 Bug",
+  "Changing PING (Altimeter) offset",
+  "Navigator/BlueOS NMEA GPS not working",
+  "I cannot connect NMEA input to the QGC with the new Blue OS version",
+  "NMEA Injector Blueos 1.3.1",
+  "Leak sensor not triggering in software",
+  "\"Leak sensor 2\"",
+  "Leak detection with ArduRover on BlueBoat",
+  "BlueOS Navigator Board Detection",
+  "Pixhawk not detected",
+  "ArduSub Firmware Update \"No data available\"",
+  "\"Failed to fetch available firmware\" error in BlueOS",
+  "\"No board running\" - fixing broken ArduSub install",
+  "Navigator Installed -- No Board Running (Help!)",
+  "BlueOS faulty upgrade, reinstall Blueboat",
+  "Docker image updates failing",
+  "BlueOS manual upload failed",
+  "How to download BlueOS core for offline update",
+  "Bootstrap Update after core update",
+  "bug: Bootstrap update failled",
+  "Pi4 Login for BlueOS v1.0.1",
+  "Login to BlueOS on the RPI4",
+  "How to access new blueOS via ssh?",
+  "Help to enable and configure Rpi5 uart pin for blueOS - telem1 - mavlink communication",
+  "How to add extensions",
+  "Problem with instaling Extensions",
+  "bug: No Extensions available.",
+  "BlueOS equivalent of adding Serial to mavlink?",
+  "Problems with MAVlink from Onboard Computer",
+  "How do I use MAVLink Endpoints to get gamepad data?",
+  "Blueos Mavlink Server or Mavlink Router",
+  "MAVLinkRouter vs MAVP2P vs MAVLink-Server",
+  "Increase MAVLink IMU data stream rate",
+  "BLUEROV data streams",
+  "Disc space clean-up",
+  "Delete SVLOG files from BlueBoat's BlueOS",
+  "BlueOS File Browser NFS Files not showing",
+  "bug: [File-Manager] : User can't see new directory made from an extension"
+ ],
+ "clusters": [
+  {
+   "cluster": "cluster:tether",
+   "fold": "A",
+   "queries": [
+    "FathomX tether consistently achieving below 30Mbits/s with all video streams disabled entirely",
+    "Fathom-X Tether Interface - Link Slow"
+   ]
+  },
+  {
+   "cluster": "cluster:multi",
+   "fold": "B",
+   "queries": [
+    "Using multiple BlueROVs at once -- manual IP addressing",
+    "Multiple ROVs on the Same Network"
+   ]
+  },
+  {
+   "cluster": "cluster:nettest",
+   "fold": "B",
+   "queries": [
+    "Can not test the upload speed",
+    "Strange network test results"
+   ]
+  },
+  {
+   "cluster": "cluster:novideo",
+   "fold": "A",
+   "queries": [
+    "Cannot get video",
+    "Waiting For Video Connection",
+    "The Video Stream issue \"It looks like there's no video stream accessible from your device's detected IP address (192.168.2.1),\""
+   ]
+  },
+  {
+   "cluster": "cluster:gcsvideo",
+   "fold": "B",
+   "queries": [
+    "USB Camera Setup - Observable in BlueOS but not in Cockpit",
+    "Video stream not detected in Cockpit",
+    "Video Feed Not Displaying in Cockpit"
+   ]
+  },
+  {
+   "cluster": "cluster:usbcam",
+   "fold": "B",
+   "queries": [
+    "BlueOS doesn't recognize my 4K Camera",
+    "DWE camera not found"
+   ]
+  },
+  {
+   "cluster": "cluster:multicam",
+   "fold": "A",
+   "queries": [
+    "How to toggle cameras in BlueOS?",
+    "Using two cameras simultaneously on Raspberry Pi (Blue Robotics Low-Light + USB camera)",
+    "Raspberry Pi 4, two HD Cameras connected to it, only one showing up"
+   ]
+  },
+  {
+   "cluster": "cluster:ipcam",
+   "fold": "B",
+   "queries": [
+    "BlueOS camera manager RTSP feed from IP camera",
+    "RTSP in VLC but not showing in Cockpit",
+    "bug: Video Streams's Redirect source not working in 1.5.0-beta8?"
+   ]
+  },
+  {
+   "cluster": "cluster:cpu",
+   "fold": "A",
+   "queries": [
+    "BlueOS Mavlink-Camera-Manager CPU Overload",
+    "bug: CPU full of lsof"
+   ]
+  },
+  {
+   "cluster": "cluster:frame",
+   "fold": "A",
+   "queries": [
+    "Custom Thruster setup",
+    "Custom frames for ROV",
+    "Bluerov2 heavy issue with yaw 270 navigator mounting"
+   ]
+  },
+  {
+   "cluster": "cluster:compass",
+   "fold": "A",
+   "queries": [
+    "Unable to calibrate compass",
+    "Compass \"drift\" and roll alignment",
+    "Compass Type and Compass Learn Issue"
+   ]
+  },
+  {
+   "cluster": "cluster:power",
+   "fold": "B",
+   "queries": [
+    "Incorrect voltage reading in either BlueOS or Cockpit?",
+    "Power Sense Module Wrong Current value",
+    "Selecting Correct Variable for Voltage Sensing on Two Batteries"
+   ]
+  },
+  {
+   "cluster": "cluster:spin",
+   "fold": "B",
+   "queries": [
+    "Thruster spins when armed",
+    "T200 acting out when arming"
+   ]
+  },
+  {
+   "cluster": "cluster:failsafe",
+   "fold": "B",
+   "queries": [
+    "PSM Power Sense Module voltage alarm?",
+    "Creating a low voltage alert"
+   ]
+  },
+  {
+   "cluster": "cluster:servo",
+   "fold": "B",
+   "queries": [
+    "Servo can't be control with navigator on BlueOS with Cockpit",
+    "How to control servos with the navigator board",
+    "Adding another PWM/Servo output to a Blue Boat",
+    "PWM not working BlueOS Arduplane firmware"
+   ]
+  },
+  {
+   "cluster": "cluster:lights",
+   "fold": "A",
+   "queries": [
+    "Lights on BlueRov2 not coming on",
+    "Lumen lights not working on Navigator",
+    "Turning Lumen lights on / off on a BlueBoat",
+    "Light setup Bluerov2, struggling"
+   ]
+  },
+  {
+   "cluster": "cluster:tilt",
+   "fold": "B",
+   "queries": [
+    "Camera will not tilt since 'upgrading' to BlueOS",
+    "Camera Servo moves randomly",
+    "Problems with Tilt servo"
+   ]
+  },
+  {
+   "cluster": "cluster:relay",
+   "fold": "A",
+   "queries": [
+    "Relay on navigator and blueboat",
+    "Relay Control with BlueOS",
+    "Relays on Navigator"
+   ]
+  },
+  {
+   "cluster": "cluster:gripper",
+   "fold": "B",
+   "queries": [
+    "BlueROV2 Heavy - Gripper not working - no PWM output for Gripper",
+    "Gripper problems"
+   ]
+  },
+  {
+   "cluster": "cluster:depth",
+   "fold": "A",
+   "queries": [
+    "Bar30 detect by BlueOS but does not appear data",
+    "Pressure Sensor BAR30 \"Depth Sensor Not Connected\" (Navigator+RaspiberryPi4)",
+    "Bar30 fail– depth 0 in QGC and -2900 hPa value in autopilot sensors"
+   ]
+  },
+  {
+   "cluster": "cluster:gps",
+   "fold": "A",
+   "queries": [
+    "GPS issues with BlueBoat?",
+    "GPS Not Working with Navigator FC – No Fix, 0 Satellites",
+    "Forwarding locally connected GPS"
+   ]
+  },
+  {
+   "cluster": "cluster:ping",
+   "fold": "B",
+   "queries": [
+    "BlueOS won't detect Ping1D",
+    "Blue OS Ping 360 Bug",
+    "Changing PING (Altimeter) offset"
+   ]
+  },
+  {
+   "cluster": "cluster:nmea",
+   "fold": "B",
+   "queries": [
+    "Navigator/BlueOS NMEA GPS not working",
+    "I cannot connect NMEA input to the QGC with the new Blue OS version",
+    "NMEA Injector Blueos 1.3.1"
+   ]
+  },
+  {
+   "cluster": "cluster:leak",
+   "fold": "B",
+   "queries": [
+    "Leak sensor not triggering in software",
+    "\"Leak sensor 2\"",
+    "Leak detection with ArduRover on BlueBoat"
+   ]
+  },
+  {
+   "cluster": "cluster:upload",
+   "fold": "A",
+   "queries": [
+    "BlueOS firmware upload does not complete",
+    "Firmware validation error for board",
+    "Process to load custom Ardupilot build into Blue OS on Navigator Setup",
+    "Firmware Update: USB doesn't work"
+   ]
+  },
+  {
+   "cluster": "cluster:detect",
+   "fold": "B",
+   "queries": [
+    "BlueOS Navigator Board Detection",
+    "Pixhawk not detected"
+   ]
+  },
+  {
+   "cluster": "cluster:sitl",
+   "fold": "A",
+   "queries": [
+    "BlueOS SITL board",
+    "Running SITL with Boat Firmware"
+   ]
+  },
+  {
+   "cluster": "cluster:fetch",
+   "fold": "B",
+   "queries": [
+    "ArduSub Firmware Update \"No data available\"",
+    "\"Failed to fetch available firmware\" error in BlueOS"
+   ]
+  },
+  {
+   "cluster": "cluster:noboard",
+   "fold": "B",
+   "queries": [
+    "\"No board running\" - fixing broken ArduSub install",
+    "Navigator Installed -- No Board Running (Help!)"
+   ]
+  },
+  {
+   "cluster": "cluster:updatefail",
+   "fold": "B",
+   "queries": [
+    "BlueOS faulty upgrade, reinstall Blueboat",
+    "Docker image updates failing"
+   ]
+  },
+  {
+   "cluster": "cluster:factory",
+   "fold": "A",
+   "queries": [
+    "BlueOS starting in factory version",
+    "BlueOS always reverts to factory on manual install"
+   ]
+  },
+  {
+   "cluster": "cluster:offline",
+   "fold": "B",
+   "queries": [
+    "BlueOS manual upload failed",
+    "How to download BlueOS core for offline update"
+   ]
+  },
+  {
+   "cluster": "cluster:bootstrap",
+   "fold": "B",
+   "queries": [
+    "Bootstrap Update after core update",
+    "bug: Bootstrap update failled"
+   ]
+  },
+  {
+   "cluster": "cluster:versioninfo",
+   "fold": "A",
+   "queries": [
+    "BLUEOS, Same version on both the stable and beta versions",
+    "bug: Version displayed isn't the current running version"
+   ]
+  },
+  {
+   "cluster": "cluster:login",
+   "fold": "B",
+   "queries": [
+    "Pi4 Login for BlueOS v1.0.1",
+    "Login to BlueOS on the RPI4",
+    "How to access new blueOS via ssh?"
+   ]
+  },
+  {
+   "cluster": "cluster:start",
+   "fold": "A",
+   "queries": [
+    "I'm new and don't know almost anything",
+    "Link to test BlueOS, in off-line mode, i.e. without linking to an ROV"
+   ]
+  },
+  {
+   "cluster": "cluster:temp",
+   "fold": "A",
+   "queries": [
+    "Overheating issue BlueOS",
+    "bug: High CPU Temperature observed on Heavy-config BlueROV2 with BlueOS installed on Navigator Flight Controller",
+    "No Pi Firmware Or Bootloader Version Displayed in System Info"
+   ]
+  },
+  {
+   "cluster": "cluster:install",
+   "fold": "B",
+   "queries": [
+    "How to add extensions",
+    "Problem with instaling Extensions",
+    "bug: No Extensions available."
+   ]
+  },
+  {
+   "cluster": "cluster:notrunning",
+   "fold": "A",
+   "queries": [
+    "Extension Development: \"This extension is enabled but the container is not running\"",
+    "This extension is enabled but the container is not running"
+   ]
+  },
+  {
+   "cluster": "cluster:qgcconn",
+   "fold": "A",
+   "queries": [
+    "How can i connect blueOs to qground control",
+    "BlueOS does not connect to QGC",
+    "Qground Control does not detect BLUEROV"
+   ]
+  },
+  {
+   "cluster": "cluster:endpoints",
+   "fold": "B",
+   "queries": [
+    "BlueOS equivalent of adding Serial to mavlink?",
+    "Problems with MAVlink from Onboard Computer",
+    "How do I use MAVLink Endpoints to get gamepad data?"
+   ]
+  },
+  {
+   "cluster": "cluster:bridges",
+   "fold": "A",
+   "queries": [
+    "BlueOS equivalent of Companion \"Routing\"",
+    "BlueOS Bridges not Persisting"
+   ]
+  },
+  {
+   "cluster": "cluster:router",
+   "fold": "B",
+   "queries": [
+    "Blueos Mavlink Server or Mavlink Router",
+    "MAVLinkRouter vs MAVP2P vs MAVLink-Server"
+   ]
+  },
+  {
+   "cluster": "cluster:rates",
+   "fold": "B",
+   "queries": [
+    "Increase MAVLink IMU data stream rate",
+    "BLUEROV data streams"
+   ]
+  },
+  {
+   "cluster": "cluster:rest",
+   "fold": "A",
+   "queries": [
+    "Using REST to Send Mavlink Messages on BlueROV2",
+    "Controlling PWM outputs with Python/Mavlink2Rest"
+   ]
+  },
+  {
+   "cluster": "cluster:logs",
+   "fold": "A",
+   "queries": [
+    "Unable to View or Save Log Files in Log Browser",
+    "bug: empty files in files/ardupilot_logs/logs",
+    ".bin logs: GPS raw data and EKF3 outputs"
+   ]
+  },
+  {
+   "cluster": "cluster:disk",
+   "fold": "B",
+   "queries": [
+    "Disc space clean-up",
+    "Delete SVLOG files from BlueBoat's BlueOS"
+   ]
+  },
+  {
+   "cluster": "cluster:terminal",
+   "fold": "A",
+   "queries": [
+    "Can not open terminal",
+    "bug: [Terminal] : User can't use terminal anymore if execute \"exit\""
+   ]
+  },
+  {
+   "cluster": "cluster:files",
+   "fold": "B",
+   "queries": [
+    "BlueOS File Browser NFS Files not showing",
+    "bug: [File-Manager] : User can't see new directory made from an extension"
+   ]
+  }
+ ]
+}
