@@ -25,7 +25,7 @@ const catch_all_places = new Set([
   'Vehicle Setup › Overview',
   'Vehicle Reboot Required Tray Menu',
 ])
-const catch_all_weight = 0.7
+const catch_all_default = 0.7
 
 function foldTerm(term: string): string {
   return term.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
@@ -49,7 +49,12 @@ export class LocationSearch {
   private vectors: Float32Array[] = []
 
   // semantic_weight 0 means lexical only
-  constructor(private entries: Entry[], private embedder?: Embedder, private semantic_weight = 0.4) {
+  constructor(
+    private entries: Entry[],
+    private embedder?: Embedder,
+    private semantic_weight = 0.4,
+    private catch_all_weight = catch_all_default,
+  ) {
     this.lexical.addAll(entries.map((entry, id) => ({ ...entry, id })))
   }
 
@@ -89,7 +94,7 @@ export class LocationSearch {
     scores.forEach((score, id) => {
       const entry = this.entries[id]
       const place = `${entry.path}|${entry.place_en}`
-      const weighted = catch_all_places.has(entry.place_en) ? score * catch_all_weight : score
+      const weighted = catch_all_places.has(entry.place_en) ? score * this.catch_all_weight : score
       if (weighted > 0 && weighted > (best.get(place)?.score ?? 0)) best.set(place, { entry, score: weighted })
     })
     return [...best.values()].sort((a, b) => b.score - a.score).slice(0, limit)
