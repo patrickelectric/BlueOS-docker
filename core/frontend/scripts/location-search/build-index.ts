@@ -10,7 +10,8 @@ import type { Entry } from '../../src/libs/location-search/types'
 
 const src = join(import.meta.dir, '../../src')
 const string_regex = /(?:\bc\(\s*'([^']*)'\s*\)\s*\.\s*)?(?<![\w.])t`((?:[^`\\]|\\.)*)`/g
-const script_keys = /\b(title|label|text|hint|subtitle|tooltip|placeholder|description)\s*:\s*$/
+// A string used as an object property value, like { title: t`Compass` } or { generalDescription: t`...` }
+const script_keys = /\b\w+\s*:\s*$/
 const max_locations_per_component = 3
 
 interface Node {
