@@ -15,6 +15,18 @@ const stopwords = new Set(`
   como da das de do dos e em esta eu meu minha na no nos o onde os para por pra qual que se sobre um uma
 `.trim().split(/\s+/))
 
+// Pages that mention a bit of everything win vague queries they can't answer
+const catch_all_places = new Set([
+  'Main',
+  'Wizard',
+  'Extensions',
+  'Vehicle Setup',
+  'Vehicle Setup › Configure',
+  'Vehicle Setup › Overview',
+  'Vehicle Reboot Required Tray Menu',
+])
+const catch_all_weight = 0.7
+
 function foldTerm(term: string): string {
   return term.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 }
@@ -77,7 +89,8 @@ export class LocationSearch {
     scores.forEach((score, id) => {
       const entry = this.entries[id]
       const place = `${entry.path}|${entry.place_en}`
-      if (score > 0 && score > (best.get(place)?.score ?? 0)) best.set(place, { entry, score })
+      const weighted = catch_all_places.has(entry.place_en) ? score * catch_all_weight : score
+      if (weighted > 0 && weighted > (best.get(place)?.score ?? 0)) best.set(place, { entry, score: weighted })
     })
     return [...best.values()].sort((a, b) => b.score - a.score).slice(0, limit)
   }
