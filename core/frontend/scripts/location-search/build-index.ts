@@ -83,6 +83,12 @@ function resolveImports(script: string, file: string): Map<string, string> {
     imports.set(match[1], path)
     imports.set(normalizeName(match[1]), path)
   }
+  // Wizard: defineAsyncComponent(() => import('@/components/wizard/Wizard.vue'))
+  for (const match of script.matchAll(/(\w+):\s*defineAsyncComponent\(\(\) => import\('([^']+\.vue)'\)\)/g)) {
+    const path = match[2].startsWith('@/') ? join(src, match[2].slice(2)) : resolve(dirname(file), match[2])
+    imports.set(match[1], path)
+    imports.set(normalizeName(match[1]), path)
+  }
   // components: { 'some-tag': SomeComponent }
   const components = script.match(/components:\s*\{([^}]*)\}/)?.[1] ?? ''
   for (const match of components.matchAll(/['"]?([\w-]+)['"]?\s*:\s*(\w+)/g)) {
@@ -152,6 +158,13 @@ export function parseVue(file: string): Parsed {
       for (const object of tab_objects) {
         const path = object.component && imports.get(object.component)
         if (path) children.push({ file: path, tabs: [...node_tabs, object] })
+      }
+    }
+    // <component :is="component"> over a list of tag names: bottomComponents: ['ping-info', ...]
+    if (node.tag === 'component' && attrs[':is'] && !attrs[':is'].endsWith('.component')) {
+      for (const name of script.matchAll(/'([a-z]+(?:-[a-z]+)+)'/g)) {
+        const path = imports.get(normalizeName(name[1]))
+        if (path) children.push({ file: path, tabs: node_tabs })
       }
     }
     const child_file = node.tag && imports.get(normalizeName(node.tag))
