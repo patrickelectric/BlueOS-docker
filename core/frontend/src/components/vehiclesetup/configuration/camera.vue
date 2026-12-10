@@ -1,6 +1,6 @@
 <template>
   <div class="main-container">
-    <v-card style="margin: auto">
+    <v-card data-testid="camera-gimbal-card" style="margin: auto">
       <v-card-title>
         {{ t`Camera Gimbal Configuration` }}
       </v-card-title>
