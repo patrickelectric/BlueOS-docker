@@ -1,0 +1,13 @@
+{
+ "config": {
+  "lr": 0.01,
+  "tau": 0.1,
+  "l2": 0.0,
+  "neg": "batch",
+  "batch": 16
+ },
+ "steps": 100,
+ "inner_score": 1.2411347517730495,
+ "baseline_inner_score": 1.0638297872340425,
+ "tokens_changed": 1823
+}
